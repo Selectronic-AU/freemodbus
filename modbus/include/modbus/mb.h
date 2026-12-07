@@ -163,8 +163,8 @@ extern eMBErrorCode eMBInit( eMBMode eMode, UCHAR ucSlaveAddress, UCHAR ucPort, 
  * \param ucSlaveAddress The new slave address.
  * \return If the slave address was set correctly it returns eMBErrorCode::MB_ENOERR.
  *   Otherwise one of the following error codes is returned:
- *    - eMBErrorCode::MB_EINVAL If the slave address was not valid. Valid
- *        slave addresses are in the range 1 - 247.
+ *    - eMBErrorCode::MB_EINVAL If the stack is in TCP mode (this API supports
+ *        RTU/ASCII only), or if the slave address is outside the range 1 - 247.
  */
 extern eMBErrorCode eMBSetSlaveAddress(UCHAR ucSlaveAddress);
 

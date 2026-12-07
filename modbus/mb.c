@@ -426,7 +426,7 @@ eMBHandleEvent( eMBEventType eEvent )
             {
                 vMBPortTimersDelay( MB_ASCII_TIMEOUT_WAIT_BEFORE_SEND_MS );
             }
-            eStatus = peMBFrameSendCur( ucMBAddress, ucMBFrame, usLength );
+            eStatus = peMBFrameSendCur( ucRcvAddress, ucMBFrame, usLength );
         }
         break;
 
