@@ -200,6 +200,20 @@ eMBInit( eMBMode eMode, UCHAR ucSlaveAddress, UCHAR ucPort, ULONG ulBaudRate, eM
     return eStatus;
 }
 
+ eMBErrorCode eMBSetSlaveAddress(UCHAR ucSlaveAddress) {
+    eMBErrorCode eStatus = MB_ENOERR;
+    if((eMBCurrentMode == MB_TCP) || (ucSlaveAddress == MB_ADDRESS_BROADCAST) || (ucSlaveAddress < MB_ADDRESS_MIN)
+        || (ucSlaveAddress > MB_ADDRESS_MAX) )
+    {
+        eStatus = MB_EINVAL;
+    }
+    else
+    {
+        ucMBAddress = ucSlaveAddress;
+    }
+    return eStatus;
+ }
+
 #if MB_SLAVE_TCP_ENABLED > 0
 eMBErrorCode
 eMBTCPInit( USHORT ucTCPPort )
@@ -412,7 +426,7 @@ eMBHandleEvent( eMBEventType eEvent )
             {
                 vMBPortTimersDelay( MB_ASCII_TIMEOUT_WAIT_BEFORE_SEND_MS );
             }
-            eStatus = peMBFrameSendCur( ucMBAddress, ucMBFrame, usLength );
+            eStatus = peMBFrameSendCur( ucRcvAddress, ucMBFrame, usLength );
         }
         break;
 

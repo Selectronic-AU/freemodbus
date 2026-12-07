@@ -155,6 +155,20 @@ typedef enum
  *    - eMBErrorCode::MB_EPORTERR IF the porting layer returned an error.
  */
 extern eMBErrorCode eMBInit( eMBMode eMode, UCHAR ucSlaveAddress, UCHAR ucPort, ULONG ulBaudRate, eMBParity eParity );
+/*! \ingroup modbus
+ * \brief Set the Modbus slave address.
+ *
+ * This function sets the slave address for the Modbus protocol stack.
+ *
+ * \param ucSlaveAddress The new slave address.
+ * \return If the slave address was set correctly it returns eMBErrorCode::MB_ENOERR.
+ *   Otherwise one of the following error codes is returned:
+ *    - eMBErrorCode::MB_EINVAL If the stack is in TCP mode (this API supports
+ *        RTU/ASCII only), or if the slave address is outside the range 1 - 247.
+ * \note This function should be called after eMBInit( ), when the slave address is different from the one provided
+ * during initialization.
+ */
+extern eMBErrorCode eMBSetSlaveAddress( UCHAR ucSlaveAddress );
 
 /*! \ingroup modbus
  * \brief Initialize the Modbus protocol stack for Modbus TCP.
