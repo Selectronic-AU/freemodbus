@@ -165,8 +165,10 @@ extern eMBErrorCode eMBInit( eMBMode eMode, UCHAR ucSlaveAddress, UCHAR ucPort, 
  *   Otherwise one of the following error codes is returned:
  *    - eMBErrorCode::MB_EINVAL If the stack is in TCP mode (this API supports
  *        RTU/ASCII only), or if the slave address is outside the range 1 - 247.
+ * \note This function should be called after eMBInit( ), when the slave address is different from the one provided
+ * during initialization.
  */
-extern eMBErrorCode eMBSetSlaveAddress(UCHAR ucSlaveAddress);
+extern eMBErrorCode eMBSetSlaveAddress( UCHAR ucSlaveAddress );
 
 /*! \ingroup modbus
  * \brief Initialize the Modbus protocol stack for Modbus TCP.
