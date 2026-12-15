@@ -215,6 +215,15 @@ extern eMBErrorCode eMBClose( void );
 extern eMBErrorCode eMBEnable( void );
 
 /*! \ingroup modbus
+ * \brief Check if the Modbus protocol stack is enabled.
+ *
+ * \return If the protocol stack is in the enabled state it returns
+ *   eMBErrorCode::MB_ENOERR. Otherwise it returns eMBErrorCode::MB_EILLSTATE.
+ */
+extern eMBErrorCode eMBIsEnabled( void );
+
+
+/*! \ingroup modbus
  * \brief Disable the Modbus protocol stack.
  *
  * This function disables processing of Modbus frames.
@@ -226,6 +235,14 @@ extern eMBErrorCode eMBEnable( void );
 extern eMBErrorCode eMBDisable( void );
 
 /*! \ingroup modbus
+ * \brief Check if the Modbus protocol stack is disabled.
+ *
+ * \return If the protocol stack is in the disabled state it returns
+ *   eMBErrorCode::MB_ENOERR. Otherwise it returns eMBErrorCode::MB_EILLSTATE.
+ */
+ extern eMBErrorCode eMBIsDisabled( void );
+
+ /*! \ingroup modbus
  * \brief The main pooling loop of the Modbus protocol stack.
  *
  * This function must be called periodically. The timer interval required
