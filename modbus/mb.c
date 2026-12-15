@@ -327,6 +327,12 @@ eMBEnable( void )
 }
 
 eMBErrorCode
+eMBIsEnabled( void )
+{
+    return ( eMBState == STATE_ENABLED ) ? MB_ENOERR : MB_EILLSTATE;
+}
+
+eMBErrorCode
 eMBDisable( void )
 {
     eMBErrorCode eStatus;
@@ -346,6 +352,12 @@ eMBDisable( void )
         eStatus = MB_EILLSTATE;
     }
     return eStatus;
+}
+
+eMBErrorCode
+eMBIsDisabled( void )
+{
+    return ( eMBState == STATE_DISABLED ) ? MB_ENOERR : MB_EILLSTATE;
 }
 
 eMBErrorCode
